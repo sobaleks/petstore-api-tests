@@ -1,0 +1,5 @@
+com\petstore\models\Tag.class
+com\petstore\models\Category.class
+com\petstore\models\Pet.class
+com\petstore\tests\PetApiTests.class
+com\petstore\clients\PetClient.class
