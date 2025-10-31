@@ -88,37 +88,6 @@ public class PetApiTests {
     }
 
     @Test
-    @DisplayName("Демонстрация работы с API - основные операции")
-    void apiOperationsDemo() {
-        try {
-            System.out.println("Демонстрация работы с PetStore API:");
-
-            // 1. Получение списка питомцев
-            Response availableResponse = petClient.getPetsByStatus("available");
-            System.out.println("GET /pet/findByStatus: " + availableResponse.statusCode() +
-                    " (найдено: " + availableResponse.jsonPath().getList("$").size() + " питомцев)");
-
-            // 2. Создание питомца
-            Pet newPet = new Pet(null, "DemoDog", "available");
-            newPet.setPhotoUrls(Arrays.asList("http://test.com/image.jpg"));
-            Response createResponse = petClient.createPet(newPet);
-            Long demoPetId = createResponse.jsonPath().getLong("id");
-            System.out.println("POST /pet: " + createResponse.statusCode() + " (создан ID: " + demoPetId + ")");
-
-            // 3. Попытка получения созданного питомца
-            Response getResponse = petClient.getPetById(demoPetId);
-            System.out.println("GET /pet/" + demoPetId + ": " + getResponse.statusCode());
-
-            // 4. Попытка удаления
-            Response deleteResponse = petClient.deletePetById(demoPetId);
-            System.out.println("DELETE /pet/" + demoPetId + ": " + deleteResponse.statusCode());
-
-            System.out.println("Демонстрация завершена");
-        } catch (Exception e) {
-            System.out.println("Демонстрация завершилась с исключением: " + e.getMessage());
-        }
-    }
-    @Test
     @DisplayName("GET /pet/findByStatus - разные статусы")
     void getPetsByMultipleStatuses_shouldReturnPets() {
         String[] statuses = {"available", "pending", "sold"};
